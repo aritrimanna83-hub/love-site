@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 2 Years My Dudu 💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        #countdown {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #ffb6d9;
+            text-shadow: 0 0 10px pink;
+        }
+
+        #popup {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        #popup img {
+            width: 250px;
+            height: auto border-radius:25px;
+            box-shadow: 0 0 25px hotpink;
+        }
+
+        #popup span {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+        }
+
+        @keyframes popupzoom {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        #popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+        }
+
+        #popup img {
+            width: 350px;
+            border-radius: 30px;
+            box-shadow: 0 0 40px hotpink;
+            animation: popupAnime 0.5s ease;
+        }
+
+        #popup span {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+        }
+
+        @keyframes popupAnime {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .dudu-box {
+            width: 350px;
+            margin: 80px auto;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 35px;
+            padding: 25px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 35px rgba(255, 105, 180, 0.5);
+            text-align: center;
+            transition: 0.5s;
+        }
+
+        .dudu-box:hover {
+            transform: scale(1.03);
+        }
+
+        .main-dudu {
+            width: 220px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            animation: floaty 3s infinite ease-in-out;
+        }
+
+        .activities {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .activities img {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            transition: 0.4s;
+            cursor: pointer;
+            box-shadow: 0 0 15px pink;
+        }
+
+        .activities img:hover {
+            transform: scale(1.2) rotate(8deg);
+        }
+
+        @keyframes floaty {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top,
+                    #2a0a2a,
+                    #120012,
+                    black);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts */
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: float 8s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            padding: 80px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* Welcome */
+        .hero h1 {
+            font-size: 4rem;
+            font-family: 'Great Vibes', cursive;
+            color: #fff;
+            text-shadow: 0 0 20px pink;
+            animation: glow 2s infinite alternate;
+        }
+
+        .hero p {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #ff69b4;
+            }
+
+            to {
+                text-shadow: 0 0 30px #ff1493;
+            }
+        }
+
+        .btn {
+            margin-top: 40px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.9);
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            width: 100%;
+            margin-top: 40px;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .memory-card p {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Funny Lines */
+        .funny-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            margin: 15px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            font-size: 1.1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Love Letter */
+        .letter {
+            display: none;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 35px;
+            border-radius: 25px;
+            line-height: 2;
+            font-size: 1.05rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Final */
+        .final h2 {
+            font-size: 3rem;
+            font-family: 'Great Vibes', cursive;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 0 20px pink;
+        }
+
+        .final p {
+            max-width: 700px;
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+
+        /* Emojis */
+        .emoji {
+            font-size: 2rem;
+            margin: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Mobile */
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            section {
+                padding: 60px 8%;
+            }
+
+            .final h2 {
+                font-size: 2.2rem;
+            }
+
+        }
+
+        .dudububu {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 180px;
+            z-index: 1000;
+            animation: bounce 3s infinite;
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .dudububu {
+            width: 320px;
+            border-radius: 25px;
+            margin-top: 20px;
+            box-shadow: 0 0 30px pink;
+        }
+
+        @keyframes boom {
+
+            0% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(2);
+            }
+
+        }
+
+        @keyframes shake {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            50% {
+                transform: translateX(5px);
+            }
+
+            75% {
+                transform: translateX(-5px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .dudububu:hover {
+            animation: shake 0.4s infinite;
+        }
+
+        .secret-letter {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .letter-box {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            width: 320px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px hotpink;
+            color: white;
+        }
+
+        .secret-pic {
+            width: 220px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px pink;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+
+        let anniversary = new Date("May 15, 2026 00:00:00").getTime();
+
+        setInterval(function () {
+
+            let now = new Date().getTime();
+
+            let distance = anniversary - now;
+
+            if (distance < 0) {
+
+                document.getElementById("countdown").innerHTML =
+                    "Happy 2 Years Anniversary My Love 💖";
+
+                return;
+            }
+
+            let hours = Math.floor(distance / (1000 * 60 * 60));
+
+            let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").innerHTML =
+
+                hours + " Hours " +
+                minutes + " Minutes " +
+                seconds + " Seconds Left 💖";
+
+        }, 1000);
+
+    </script>
+    <section class="hero">
+        <div class="secret-letter">
+
+            <button class="open-btn" onclick="openLetter1()">
+                Open Secret Letter 💌
+            </button>
+
+            <div class="letter-box" id="loveLetter1">
+
+                <img src="mypic.jpeg" class="secret-pic">
+
+                <h2>To My Favorite Man 💖</h2>
+
+                <p>
+                    No matter how much we fight, tease,
+                    or annoy each other...
+                    you will always be my safest place 🌸
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="secret-letter">
+
+            <button class="open-btn" onclick="openLetter()"></button>
+            Open Secret Letter 💌
+            </button>
+
+            <div id="loveLetter" style="display:none;">
+
+                <img src="photo.jpg" width="250">
+
+                <h2>To My Favorite Man 💖</h2>
+
+                <p>
+                    No matter how much we fight, tease, or annoy each other...
+                    you will always be my safest place and favorite person.
+                    Happy 2 Years My Dudu 🥺💖
+                </p>
+
+            </div>
+
+        </div>
+
+        <script>
+
+            let anniversary = new Date("May 15, 2026 00:00:00").getTime();
+
+            setInterval(function () {
+
+                let now = new Date().getTime();
+
+                let distance = anniversary - now;
+
+                if (distance < 0) {
+
+                    document.getElementById("countdown").innerHTML =
+                        "Happy 2 Years Anniversary My Love 💖";
+
+                    return;
+                }
+
+                let hours = Math.floor(distance / (1000 * 60 * 60));
+
+                let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+                let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("countdown").innerHTML =
+
+                    hours + " Hours " +
+                    minutes + " Minutes " +
+                    seconds + " Seconds Left 💖";
+
+            }, 1000);
+
+        </script>
+
+        <!-- MUSIC -->
+        <audio controls autoplay loop style="position:fixed; top:10px; left:10px; z-index:9999;">
+            <source src="./music.mp3" type="audio/mp3">
+        </audio>
+        <!-- Floating Hearts -->
+        <div class="hearts"></div>
+
+        <!-- WELCOME -->
+        <section class="hero">
+            <div class="secret-letter">
+
+                <button class="open-btn" onclick="openLetter()">
+                    Open Secret Letter 💌
+                </button>
+
+                <div id="loveLetter" class="letter-box" style="display:none;"></div>
+
+                <img src="photo.jpeg" width="250">
+                <h2>To My Favorite Man 💖</h2>
+
+                <p>
+                    No matter how much we fight, tease, or annoy each other...
+                    you are still my safest place, my comfort person,
+                    and my cutest happiness forever 🌸
+                </p>
+
+            </div>
+
+            </div>
+            <h2 id="countdown"></h2>
+
+
+            <a href="#memories">
+                <button class="btn">Our Memories ✨</button>
+            </a>
+        </section>
+        <div class="dudu-box">
+
+            <img src="dudububu.png" class="main-dudu">
+
+            <div class="activities">
+
+                <div class="mini-box" onclick="showPopup('hug.png')">
+                    <img src="hug.png">
+                </div>
+
+                <div class="mini-box" onclick="showPopup('kiss.png')">
+                    <img src="kiss.png">
+                </div>
+
+                <div class="mini-box" onclick="showPopup('sleep.png')">
+                    <img src="sleep.png">
+                </div>
+
+                <div class="mini-box" onclick="showPopup('angry.png')">
+                    <img src="angry.png">
+                </div>
+
+            </div>
+
+            <div id="popup">
+                <span onclick="closePopup()">✖</span>
+                <img id="popup-img">
+            </div>
+
+        </div>
+
+        <!-- MEMORIES -->
+        <section id="memories">
+
+            <h2 style="font-size:3rem;font-family:'Great Vibes',cursive;">
+                Our Memories 📸
+            </h2>
+
+            <div class="gallery">
+
+                <div class="memory-card">
+                    <img src="imj1_page-0001.jpg" alt="">
+                    <p>
+                        The day we clicked this picture felt like a movie scene 💖
+                        Still one of my favorite memories with you.
+                    </p>
+                </div>
+
+                <div class="memory-card">
+                    <img src="imj2_page-0001.jpg" alt="">
+                    <p>
+                        Every moment with you becomes special somehow 🥺✨
+                        Even the smallest memories mean everything to me.
+                    </p>
+                </div>
+
+                <div class="memory-card">
+                    <img src="imj3_page-0001.jpg" alt="">
+                    <p>
+                        From strangers to soulmates…
+                        Look at us now 😭💗
+                    </p>
+                </div>
+
+                <div class="memory-card">
+                    <img src="imj4_page-0001.jpg" alt="">
+                    <p>
+                        Still obsessed with this photo and with you 😌💞
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FUNNY -->
+        <section>
+
+            <h2 style="font-size:3rem;font-family:'Great Vibes',cursive;">
+                Funny Moments 😂
+            </h2>
+
+            <div class="funny-box">
+                “Thanks for surviving my mood swings.” 💀
+            </div>
+
+            <div class="funny-box">
+                “You’re my favorite notification.” 📱💖
+            </div>
+
+            <div class="funny-box">
+                “Still not tired of you somehow.” 😭
+            </div>
+
+            <div class="funny-box">
+                “We’re basically a comedy show pretending to be a relationship.” 🎭
+            </div>
+
+            <div class="funny-box">
+                “You annoy me less than everyone else.” 💅
+            </div>
+
+        </section>
+
+
+        <!-- FINAL -->
+        <section class="final">
+
+            <div class="emoji">💖🐻🐰✨</div>
+
+            <h2>Happy Anniversary Love</h2>
+
+            <p>
+                Thank you for every hug, every late-night call, every stupid fight, every laugh, and every beautiful
+                memory.
+
+                2 years down…
+                Forever to go 💞
+
+                I love you endlessly, Dudu.
+            </p>
+
+            <button class="btn">
+                Forever Us 💖
+            </button>
+
+        </section>
+
+        <script>
+
+            /* Floating Hearts Generator */
+
+            const heartsContainer = document.querySelector('.hearts');
+
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '💖';
+
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }
+
+            setInterval(createHeart, 300);
+
+        </script>
+        <script>
+            const countdown = document.getElementById("countdown");
+
+            const anniversary = new Date("May 14, 2026 00:00:00").getTime();
+
+            setInterval(() => {
+                const now = new Date().getTime();
+                const distance = anniversary - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+                countdown.innerHTML =
+                    "⏳ " + days + " Days " + hours + " Hours " + minutes + " Minutes left for our special day 💖";
+            }, 1000);
+        </script>
+        <script>
+
+            function showPopup(image) {
+                document.getElementById("popup").style.display = "flex";
+                document.getElementById("popup-img").src = image;
+            }
+
+            function closePopup() {
+                document.getElementById("popup").style.display = "none";
+            }
+        }
+
+        </script>
+        <script>
+
+            function openLetter() {
+                document.getElementById("loveLetter").style.display = "block";
+            }
+
+        </script>
+        <script>
+
+            function openLetter1() {
+
+                let box = document.getElementById("loveLetter1");
+
+                if (box.style.display === "block") {
+
+                    box.style.display = "none";
+
+                } else {
+
+                    box.style.display = "block";
+
+                }
+
+            }
+
+        </script>
+</body>
+
+</html>
